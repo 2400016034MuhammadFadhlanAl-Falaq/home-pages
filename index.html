@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | Care Connect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --green-dark: #2f5f45;
+      --green-moss: #6fa47c;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-moss));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 420px;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .logo svg {
+      width: 85px;
+      height: 85px;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .login-type {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .login-type button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid var(--green-moss);
+      background: white;
+      color: var(--green-dark);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .login-type button.active {
+      background: var(--green-moss);
+      color: white;
+    }
+
+    label {
+      font-size: 14px;
+      color: var(--green-dark);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    button.submit {
+      width: 100%;
+      padding: 12px;
+      background: var(--green-moss);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button.submit:hover {
+      background: var(--green-dark);
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    .links a {
+      color: var(--green-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="logo">
+      <svg viewBox="0 0 200 200">
+        <rect width="200" height="200" rx="40" fill="#6fa47c"/>
+        <path d="M100 150 C20 90, 50 40, 100 70 C150 40, 180 90, 100 150 Z" fill="white"/>
+        <text x="100" y="118" text-anchor="middle" font-size="20" fill="#2f5f45" font-weight="bold">Care</text>
+        <text x="100" y="140" text-anchor="middle" font-size="16" fill="#2f5f45">Connect</text>
+      </svg>
+    </div>
+
+    <h1>Care Connect</h1>
+    <div class="subtitle">Pilih jenis login Anda</div>
+
+    <div class="login-type">
+      <button id="personalBtn" class="active" onclick="setLogin('personal')">Login Pribadi (KTP)</button>
+      <button id="familyBtn" onclick="setLogin('family')">Login Keluarga (KK)</button>
+    </div>
+
+    <form>
+      <label id="idLabel">Nomor KTP</label>
+      <input type="text" id="idInput" placeholder="Masukkan Nomor KTP" />
+
+      <label>Password</label>
+      <input type="password" placeholder="Masukkan password" />
+
+      <button class="submit" type="submit">Login</button>
+    </form>
+
+    <div class="links">
+      <p><a href="#">Lupa Password?</a></p>
+      <p>Belum punya akun? <a href="#">Daftar</a></p>
+    </div>
+  </div>
+
+  <script>
+    function setLogin(type) {
+      const personalBtn = document.getElementById('personalBtn');
+      const familyBtn = document.getElementById('familyBtn');
+      const label = document.getElementById('idLabel');
+      const input = document.getElementById('idInput');
+
+      if (type === 'personal') {
+        personalBtn.classList.add('active');
+        familyBtn.classList.remove('active');
+        label.innerText = 'Nomor KTP';
+        input.placeholder = 'Masukkan Nomor KTP';
+      } else {
+        familyBtn.classList.add('active');
+        personalBtn.classList.remove('active');
+        label.innerText = 'Nomor Kartu Keluarga (KK)';
+        input.placeholder = 'Masukkan Nomor KK';
+      }
+    }
+  </script>
+
+</body>
+</html>
